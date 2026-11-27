@@ -14,13 +14,13 @@
 (function () {
   'use strict';
 
-  const ACCENT = '#fb923c';
-  const BLUE = '#38bdf8';
-  const PINK = '#f472b6';
-  const GHOST = 'rgba(180, 188, 203, 0.35)';
-  const FAINT = 'rgba(180, 188, 203, 0.22)';
-  const VLINE = 'rgba(56, 189, 248, 0.5)';
-  const FILL = 'rgba(249, 115, 22, 0.28)';
+  const ACCENT = '#a8432a';
+  const BLUE = '#1f5f99';
+  const GREEN = '#2f7a5c';
+  const GHOST = 'rgba(80, 72, 60, 0.35)';
+  const FAINT = 'rgba(80, 72, 60, 0.22)';
+  const VLINE = 'rgba(31,95,153,0.5)';
+  const FILL = 'rgba(214,158,46,0.28)';
 
   /* ---------------- formatação ---------------- */
 
@@ -79,7 +79,7 @@
         { fn: f, color: ACCENT, width: 2.8 },
         { fn: df, color: BLUE, dash: [6, 5], width: 2 }
       ],
-      lines: ok ? [{ fn: x => y0 + m * (x - x0), color: PINK }] : [],
+      lines: ok ? [{ fn: x => y0 + m * (x - x0), color: GREEN }] : [],
       markers: ok ? [
         { x: x0, y: y0, color: ACCENT },
         { x: x0, y: m, color: BLUE, label: dLabel || 'f′(x₀)' }
@@ -126,7 +126,7 @@
         curves: [{ fn: x => p.a * x + p.b }],
         markers: [
           { x: 0, y: p.b, label: '(0, ' + num(p.b) + ')', color: BLUE },
-          { x: -p.b / p.a, y: 0, label: 'raiz ' + num(-p.b / p.a), color: PINK }
+          { x: -p.b / p.a, y: 0, label: 'raiz ' + num(-p.b / p.a), color: GREEN }
         ]
       })
     },
@@ -139,7 +139,7 @@
         curves: [{ fn: x => p.a * x }],
         markers: [
           { x: 0, y: 0, label: 'origem', color: BLUE },
-          { x: 1, y: p.a, label: '(1, ' + num(p.a) + ')', color: PINK }
+          { x: 1, y: p.a, label: '(1, ' + num(p.a) + ')', color: GREEN }
         ]
       })
     },
@@ -152,7 +152,7 @@
         curves: [{ fn: x => Math.pow(p.a, x) }],
         markers: [
           { x: 0, y: 1, label: '(0, 1)', color: BLUE },
-          { x: 1, y: p.a, label: '(1, ' + num(p.a) + ')', color: PINK }
+          { x: 1, y: p.a, label: '(1, ' + num(p.a) + ')', color: GREEN }
         ]
       })
     },
@@ -166,7 +166,7 @@
         curves: [{ fn: x => (x > 0 ? Math.log(x) / Math.log(p.a) : NaN) }],
         markers: [
           { x: 1, y: 0, label: '(1, 0)', color: BLUE },
-          { x: p.a, y: 1, label: '(' + num(p.a) + ', 1)', color: PINK }
+          { x: p.a, y: 1, label: '(' + num(p.a) + ', 1)', color: GREEN }
         ]
       })
     },
@@ -208,7 +208,7 @@
           ? [{ x: 1, y: 2, color: BLUE, label: 'lim = 2' }]
           : [
             { x: 1, y: 2, type: 'open', color: BLUE, label: '1⁻ → 2' },
-            { x: 1, y: 2 + p.k, color: PINK, label: '1⁺ → ' + num(2 + p.k) }
+            { x: 1, y: 2 + p.k, color: GREEN, label: '1⁺ → ' + num(2 + p.k) }
           ],
         lines: [{ vertical: 1, color: VLINE }]
       })
@@ -259,7 +259,7 @@
         return {
           curves: [
             { fn: f, color: BLUE, width: 1.6, dash: [6, 5] },
-            { fn: g, color: PINK, width: 1.6, dash: [6, 5] },
+            { fn: g, color: GREEN, width: 1.6, dash: [6, 5] },
             { fn: x => O.fn(f(x), g(x)), color: ACCENT, width: 2.8 }
           ],
           markers: [{ x: p.a, y: R, type: 'open', color: ACCENT, label: 'lim = ' + num(R) }],
@@ -286,7 +286,7 @@
           curves: (A.pieces || [A.fn]).map(fn => ({ fn })),
           markers: [
             { x: a - p.h, y: A.fn(a - p.h), color: BLUE, label: 'esq.' },
-            { x: a + p.h, y: A.fn(a + p.h), color: PINK, label: 'dir.' }
+            { x: a + p.h, y: A.fn(a + p.h), color: GREEN, label: 'dir.' }
           ].concat(A.marks || []),
           lines: [{ vertical: a, color: VLINE }]
         };
@@ -501,7 +501,7 @@
         return {
           curves: [{ fn: () => p.k, color: BLUE }, { fn: x => x * x, color: ACCENT }],
           fills: [{ fn: () => p.k, lower: x => x * x, from: -r, to: r, color: FILL }],
-          markers: [{ x: -r, y: p.k, color: PINK }, { x: r, y: p.k, color: PINK, label: '(' + num(r) + ', ' + num(p.k) + ')' }]
+          markers: [{ x: -r, y: p.k, color: GREEN }, { x: r, y: p.k, color: GREEN, label: '(' + num(r) + ', ' + num(p.k) + ')' }]
         };
       }
     },
@@ -540,7 +540,7 @@
   const APPROACH = [
     { a: 0, fn: x => (x === 0 ? NaN : Math.abs(x) / x), view: { xmin: -3, xmax: 3, ymin: -2.5, ymax: 2.5 },
       pieces: [x => (x < 0 ? -1 : NaN), x => (x > 0 ? 1 : NaN)],
-      marks: [{ x: 0, y: -1, type: 'open', color: BLUE }, { x: 0, y: 1, type: 'open', color: PINK }],
+      marks: [{ x: 0, y: -1, type: 'open', color: BLUE }, { x: 0, y: 1, type: 'open', color: GREEN }],
       concl: 'lim<sub>x→0⁻</sub> = −1 e lim<sub>x→0⁺</sub> = 1 → o limite não existe' },
     { a: 0, fn: x => 1 / x, view: { xmin: -3, xmax: 3, ymin: -10, ymax: 10 },
       concl: 'lim<sub>x→0⁻</sub> = −∞ e lim<sub>x→0⁺</sub> = +∞ → não existe; assíntota vertical x = 0' },
@@ -548,7 +548,7 @@
       concl: 'lim<sub>x→0⁻</sub> = lim<sub>x→0⁺</sub> = +∞ → lim = +∞; assíntota vertical x = 0' },
     { a: 1, fn: x => (x < 1 ? x + 1 : x + 3), view: { xmin: -1, xmax: 3, ymin: -1, ymax: 7 },
       pieces: [x => (x < 1 ? x + 1 : NaN), x => (x >= 1 ? x + 3 : NaN)],
-      marks: [{ x: 1, y: 2, type: 'open', color: BLUE }, { x: 1, y: 4, color: PINK }],
+      marks: [{ x: 1, y: 2, type: 'open', color: BLUE }, { x: 1, y: 4, color: GREEN }],
       concl: 'lim<sub>x→1⁻</sub> = 2 e lim<sub>x→1⁺</sub> = 4 → o limite não existe (salto)' }
   ];
 
@@ -557,11 +557,11 @@
     { curves: [x => x + 1], c: [1, 1, 1], t: ['f(1) = 2', 'vale 2', '2 = 2'],
       marks: [{ x: 1, y: 2, color: BLUE, label: 'f(1) = 2' }], verdict: 'f é contínua em x = 1' },
     { curves: [x => (x === 1 ? NaN : x + 1)], c: [1, 1, 0], t: ['f(1) = 4', 'vale 2', '2 ≠ 4'],
-      marks: [{ x: 1, y: 2, type: 'open', color: BLUE, label: 'lim = 2' }, { x: 1, y: 4, color: PINK, label: 'f(1) = 4' }],
+      marks: [{ x: 1, y: 2, type: 'open', color: BLUE, label: 'lim = 2' }, { x: 1, y: 4, color: GREEN, label: 'f(1) = 4' }],
       verdict: 'descontinuidade removível (basta redefinir f(1) = 2)' },
     { curves: [x => (x < 1 ? x + 1 : NaN), x => (x >= 1 ? x + 3 : NaN)], c: [1, 0, 0],
       t: ['f(1) = 4', 'não (laterais 2 e 4)', 'não se aplica'],
-      marks: [{ x: 1, y: 2, type: 'open', color: BLUE }, { x: 1, y: 4, color: PINK, label: 'f(1) = 4' }],
+      marks: [{ x: 1, y: 2, type: 'open', color: BLUE }, { x: 1, y: 4, color: GREEN, label: 'f(1) = 4' }],
       verdict: 'descontinuidade de salto' },
     { curves: [x => 1 / (x - 1)], c: [0, 0, 0], t: ['não (divisão por zero)', 'não (±∞)', 'não se aplica'],
       marks: [], verdict: 'descontinuidade infinita (assíntota vertical x = 1)' }

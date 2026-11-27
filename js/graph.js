@@ -3,8 +3,8 @@
 
    Uso:
      Plot.draw('meuCanvas', [
-       { expr: 'x^2 - 4', color: '#fb923c' },
-       { expr: '2*x + 1', color: '#38bdf8', dash: [6, 4] }
+       { expr: 'x^2 - 4', color: '#a8432a' },
+       { expr: '2*x + 1', color: '#1f5f99', dash: [6, 4] }
      ], { xmin: -6, xmax: 6 });
 
    Opções:
@@ -105,7 +105,7 @@ const Plot = (function () {
 
     const resolved = specs.map((s, i) => Object.assign({}, s, {
       fn: s.fn || MathParser.safe(s.expr),
-      color: s.color || ['#fb923c', '#38bdf8', '#f472b6', '#c084fc', '#facc15'][i % 5],
+      color: s.color || ['#a8432a', '#1f5f99', '#2f7a5c', '#6d4c8c', '#b8860b'][i % 5],
       width: s.width || 2.4
     }));
 
@@ -138,14 +138,14 @@ const Plot = (function () {
 
     /* fundo */
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = '#0a0f1c';
+    ctx.fillStyle = '#fffdf8';
     ctx.fillRect(0, 0, W, H);
 
     /* grade */
     const stepX = niceStep(o.xmax - o.xmin, 7);
     const stepY = niceStep(yRange, 6);
     ctx.lineWidth = 1;
-    ctx.strokeStyle = 'rgba(255,255,255,0.055)';
+    ctx.strokeStyle = 'rgba(31,95,153,0.09)';
     ctx.beginPath();
     for (let v = Math.ceil(o.xmin / stepX) * stepX; v <= o.xmax; v += stepX) {
       ctx.moveTo(px(v), PAD); ctx.lineTo(px(v), H - PAD);
@@ -156,7 +156,7 @@ const Plot = (function () {
     ctx.stroke();
 
     /* eixos */
-    ctx.strokeStyle = 'rgba(184,199,192,0.55)';
+    ctx.strokeStyle = 'rgba(35,32,27,0.62)';
     ctx.lineWidth = 1.2;
     ctx.beginPath();
     if (o.ymin <= 0 && o.ymax >= 0) { ctx.moveTo(PAD, py(0)); ctx.lineTo(W - PAD, py(0)); }
@@ -164,7 +164,7 @@ const Plot = (function () {
     ctx.stroke();
 
     /* rótulos dos eixos */
-    ctx.fillStyle = 'rgba(132,151,143,0.95)';
+    ctx.fillStyle = '#6f675a';
     ctx.font = '500 11px Inter, Segoe UI, sans-serif';
     ctx.textAlign = 'center';
     for (let v = Math.ceil(o.xmin / stepX) * stepX; v <= o.xmax; v += stepX) {
@@ -176,7 +176,7 @@ const Plot = (function () {
       if (Math.abs(v) < 1e-9) continue;
       ctx.fillText(fmtTick(v), px(0) - 7, py(v) + 4);
     }
-    ctx.fillStyle = 'rgba(254,215,170,0.9)';
+    ctx.fillStyle = '#1f3d63';
     ctx.font = 'italic 14px "STIX Two Text", Georgia, serif';
     ctx.textAlign = 'left';
     ctx.fillText(opts.xLabel || 'x', W - PAD + 6, py(0) + 4);
@@ -211,7 +211,7 @@ const Plot = (function () {
         ctx.lineTo(px(a), py(0));
       }
       ctx.closePath();
-      ctx.fillStyle = f.color || 'rgba(249,115,22,0.28)';
+      ctx.fillStyle = f.color || 'rgba(214,158,46,0.28)';
       ctx.fill();
       ctx.restore();
     });
@@ -244,7 +244,7 @@ const Plot = (function () {
 
     /* retas auxiliares (ex.: tangente) */
     (opts.lines || []).forEach(l => {
-      ctx.strokeStyle = l.color || '#f472b6';
+      ctx.strokeStyle = l.color || '#2f7a5c';
       ctx.lineWidth = l.width || 2;
       ctx.setLineDash(l.dash || [7, 5]);
       ctx.beginPath();
@@ -263,11 +263,11 @@ const Plot = (function () {
     (opts.markers || []).forEach(m => {
       if (!isFinite(m.x) || !isFinite(m.y)) return;
       if (m.x < o.xmin || m.x > o.xmax || m.y < o.ymin || m.y > o.ymax) return;
-      const col = m.color || '#38bdf8';
+      const col = m.color || '#1f5f99';
       ctx.beginPath();
       ctx.arc(px(m.x), py(m.y), 6, 0, Math.PI * 2);
       if (m.type === 'open') {
-        ctx.fillStyle = '#0a0f1c';
+        ctx.fillStyle = '#fffdf8';
         ctx.fill();
         ctx.strokeStyle = col;
         ctx.lineWidth = 2.4;
@@ -292,10 +292,10 @@ const Plot = (function () {
       if (s.label) legendItems.push({ color: s.color, label: s.label, dash: s.dash });
     });
     (opts.lines || []).forEach(l => {
-      if (l.label) legendItems.push({ color: l.color || '#f472b6', label: l.label, dash: [7, 5] });
+      if (l.label) legendItems.push({ color: l.color || '#2f7a5c', label: l.label, dash: [7, 5] });
     });
     (opts.fills || []).forEach(f => {
-      if (f.label) legendItems.push({ color: f.color || 'rgba(249,115,22,0.45)', label: f.label, fill: true });
+      if (f.label) legendItems.push({ color: f.color || 'rgba(214,158,46,0.45)', label: f.label, fill: true });
     });
 
     if (legendItems.length && opts.showLegend !== false) {
@@ -303,8 +303,8 @@ const Plot = (function () {
       let lx = PAD + 10, ly = 12;
       const boxW = Math.max(...legendItems.map(it => ctx.measureText(it.label).width)) + 34;
       const boxH = legendItems.length * 20 + 12;
-      ctx.fillStyle = 'rgba(17,24,39,0.9)';
-      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.fillStyle = 'rgba(255,253,248,0.94)';
+      ctx.strokeStyle = 'rgba(35,32,27,0.15)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.roundRect(lx - 6, ly, boxW, boxH, 8);
@@ -320,14 +320,14 @@ const Plot = (function () {
         ctx.lineTo(lx + 18, ly - 5);
         ctx.stroke();
         ctx.setLineDash([]);
-        ctx.fillStyle = '#e6eeea';
+        ctx.fillStyle = '#23201b';
         ctx.textAlign = 'left';
         ctx.fillText(it.label, lx + 26, ly - 1);
       });
     }
 
     /* moldura */
-    ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+    ctx.strokeStyle = 'rgba(35,32,27,0.12)';
     ctx.lineWidth = 1;
     ctx.strokeRect(PAD, PAD, W - PAD * 2, H - PAD * 2);
   }

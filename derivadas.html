@@ -6,7 +6,7 @@
   <title>Derivadas — Cálculo Visual</title>
   <meta name="description" content="Derivadas: taxa de variação, reta tangente, regras de derivação e gráfico interativo de tangente e secante.">
   <meta property="og:title" content="Derivadas — Cálculo Visual">
-  <meta name="theme-color" content="#070a12">
+  <meta name="theme-color" content="#f2ede2">
   <meta property="og:type" content="website">
   <meta property="og:description" content="Derivadas: taxa de variação, reta tangente, regras de derivação e gráfico interativo de tangente e secante.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fb923c'/%3E%3Cstop offset='1' stop-color='%23c2410c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='38' font-weight='700' fill='%231c0a00'%3E%E2%88%91%3C/text%3E%3C/svg%3E">
@@ -464,17 +464,17 @@
       const opts = {
         xmin: x0 - range, xmax: x0 + range,
         lines: [
-          { fn: x => y0 + m * (x - x0), color: '#f472b6', label: 'tangente' },
-          { fn: x => ym + mSec * (x - xm), color: '#38bdf8', label: 'secante' }
+          { fn: x => y0 + m * (x - x0), color: '#2f7a5c', label: 'tangente' },
+          { fn: x => ym + mSec * (x - xm), color: '#1f5f99', label: 'secante' }
         ],
         markers: [
-          { x: x0, y: y0, type: 'dot', color: '#f472b6', label: 'x₀' },
-          { x: xm, y: ym, type: 'dot', color: '#38bdf8' },
-          { x: xp, y: yp, type: 'dot', color: '#38bdf8' }
+          { x: x0, y: y0, type: 'dot', color: '#2f7a5c', label: 'x₀' },
+          { x: xm, y: ym, type: 'dot', color: '#1f5f99' },
+          { x: xp, y: yp, type: 'dot', color: '#1f5f99' }
         ]
       };
 
-      Plot.draw(dvCanvas, [{ expr: expr, color: '#fb923c', label: 'f(x) = ' + expr }], opts);
+      Plot.draw(dvCanvas, [{ expr: expr, color: '#a8432a', label: 'f(x) = ' + expr }], opts);
 
       dvInfo.innerHTML =
         'No ponto x₀ = <strong>' + MathParser.format(x0) + '</strong>: ' +

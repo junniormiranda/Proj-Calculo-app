@@ -6,7 +6,7 @@
   <title>Cálculo Visual — Funções, Limites, Derivadas e Integrais</title>
   <meta name="description" content="Material interativo de Cálculo: funções, limites, derivadas e integrais com teoria, exercícios resolvidos, gráficos ao vivo e exercícios com correção automática.">
   <meta property="og:title" content="Cálculo Visual — Funções, Limites, Derivadas e Integrais">
-  <meta name="theme-color" content="#070a12">
+  <meta name="theme-color" content="#f2ede2">
   <meta property="og:type" content="website">
   <meta property="og:description" content="Material interativo de Cálculo: funções, limites, derivadas e integrais com teoria, exercícios resolvidos, gráficos ao vivo e exercícios com correção automática.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fb923c'/%3E%3Cstop offset='1' stop-color='%23c2410c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='38' font-weight='700' fill='%231c0a00'%3E%E2%88%91%3C/text%3E%3C/svg%3E">
@@ -185,11 +185,11 @@
     (function () {
       var f = function (x) { return x * x * x / 6 - x + 1; };
       var x0 = -1.2, m = Plot.derivative(f, x0), y0 = f(x0);
-      Plot.draw("hero-canvas", [{ fn: f, expr: "x^3/6 - x + 1", color: "#fb923c", width: 2.8, label: "f(x)" }], {
+      Plot.draw("hero-canvas", [{ fn: f, expr: "x^3/6 - x + 1", color: "#a8432a", width: 2.8, label: "f(x)" }], {
         xmin: -4, xmax: 4, ymin: -2.5, ymax: 4.5,
-        fills: [{ fn: f, expr: "x^3/6 - x + 1", from: 0.4, to: 2.6, color: "rgba(251,146,60,0.30)", label: "área (integral)" }],
-        lines: [{ fn: function (x) { return y0 + m * (x - x0); }, color: "#38bdf8", label: "tangente (derivada)" }],
-        markers: [{ x: x0, y: y0, type: "dot", color: "#38bdf8" }]
+        fills: [{ fn: f, expr: "x^3/6 - x + 1", from: 0.4, to: 2.6, color: "rgba(214,158,46,0.30)", label: "área (integral)" }],
+        lines: [{ fn: function (x) { return y0 + m * (x - x0); }, color: "#1f5f99", label: "tangente (derivada)" }],
+        markers: [{ x: x0, y: y0, type: "dot", color: "#1f5f99" }]
       });
     })();
   </script>

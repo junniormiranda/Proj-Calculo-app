@@ -103,20 +103,20 @@
           xs.push(x0);
           const sx = Math.abs(x0) < 1e-9 ? 'x' : '(x ' + (x0 < 0 ? '+ ' : '− ') + fmt(Math.abs(x0)) + ')';
           const sy = Math.abs(y0) < 1e-9 ? '' : (y0 < 0 ? ' − ' : ' + ') + fmt(Math.abs(y0));
-          lines.push({ fn: x => y0 + m * (x - x0), color: '#f472b6', label: 'tangente: y = ' + fmt(m) + '·' + sx + sy });
+          lines.push({ fn: x => y0 + m * (x - x0), color: '#2f7a5c', label: 'tangente: y = ' + fmt(m) + '·' + sx + sy });
           // janela vertical centrada no ponto de tangência
           const h = Math.max(3, Math.abs(m) * 2.4);
           tangentY = [y0 - h, y0 + h];
-          markers.push({ x: x0, y: y0, type: 'dot', color: '#f472b6', label: '(' + fmt(x0) + ', ' + fmt(y0) + ')' });
+          markers.push({ x: x0, y: y0, type: 'dot', color: '#2f7a5c', label: '(' + fmt(x0) + ', ' + fmt(y0) + ')' });
         } else if (key === 'area') {
           const [a, b] = pair(val);
           xs.push(a, b);
-          fills.push({ fn: f, expr: fnExpr, from: Math.min(a, b), to: Math.max(a, b), color: 'rgba(251,146,60,0.28)', label: 'área de ' + fmt(a) + ' a ' + fmt(b) });
+          fills.push({ fn: f, expr: fnExpr, from: Math.min(a, b), to: Math.max(a, b), color: 'rgba(214,158,46,0.28)', label: 'área de ' + fmt(a) + ' a ' + fmt(b) });
         } else if (key === 'hline') {
           const c = ev(val);
-          lines.push({ fn: () => c, color: '#38bdf8', dash: [6, 5], label: 'y = ' + fmt(c) });
+          lines.push({ fn: () => c, color: '#1f5f99', dash: [6, 5], label: 'y = ' + fmt(c) });
         } else if (key === 'vline') {
-          lines.push({ vertical: ev(val), color: 'rgba(56,189,248,0.6)' });
+          lines.push({ vertical: ev(val), color: 'rgba(31,95,153,0.6)' });
         } else if (key === 'x') xr = pair(val);
         else if (key === 'y') yr = pair(val);
         else if (key === 'caption') caption = val;
@@ -139,7 +139,7 @@
       const opts = { xmin: xr[0], xmax: xr[1], height: 300, markers, lines, fills };
       if ((!yr || !yr.every(isFinite)) && tangentY && tangentY.every(isFinite)) yr = tangentY;
       if (yr && yr.every(isFinite)) { opts.ymin = Math.min(yr[0], yr[1]); opts.ymax = Math.max(yr[0], yr[1]); }
-      Plot.draw(box.querySelector('canvas'), [{ fn: f, expr: fnExpr, color: '#fb923c', label: 'f(x)' }], opts);
+      Plot.draw(box.querySelector('canvas'), [{ fn: f, expr: fnExpr, color: '#a8432a', label: 'f(x)' }], opts);
     } catch (e) {
       console.warn('Gráfico do exercício não pôde ser gerado:', e);
       removePlot(root);
